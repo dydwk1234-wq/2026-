@@ -2,572 +2,415 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>2026 사랑부 가족의날 행사 큐시트</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 사랑부 가족의날 행사 - 큐시트</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans KR & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans KR"', '"Inter"', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FFFBF5',
+            pine: '#1E4D3B',
+            sage: '#3D7A5F',
+            cranberry: '#B0413E',
+            gold: '#C89B3C',
+            'gold-light': '#FBF3E0',
+          },
+        },
+      },
+    };
+  </script>
   <style>
-    :root {
-      --christmas-green: #143d2b;
-      --christmas-green-light: #1e563d;
-      --christmas-red: #b91c1c;
-      --christmas-red-soft: #fef2f2;
-      --christmas-gold: #d4af37;
-      --christmas-gold-soft: #fcf8e3;
-      --bg-snow: #fdfbf7;
-      --card-bg: #ffffff;
-      --text-main: #1f2937;
-      --text-sub: #4b5563;
-      --border-soft: #e5e7eb;
-
-      /* 비고 배지 컬러 */
-      --mic1-bg: #dbeafe;
-      --mic1-text: #1d4ed8;
-      --mic1-border: #93c5fd;
-
-      --mic2-bg: #fef3c7;
-      --mic2-text: #b45309;
-      --mic2-border: #fcd34d;
-
-      --video-bg: #ffe4e6;
-      --video-text: #be123c;
-      --video-border: #fda4af;
-
-      --etc-bg: #f3f4f6;
-      --etc-text: #374151;
-      --etc-border: #d1d5db;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-snow);
-      color: var(--text-main);
-      line-height: 1.5;
-      padding-bottom: 48px;
-      position: relative;
-      overflow-x: hidden;
-    }
-
-    /* 눈 내리는 배경 효과 */
-    .snow-container {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
+    /* 부드러운 눈송이 배경 애니메이션 */
+    @keyframes snowfall {
+      0% {
+        transform: translateY(-10px) translateX(0);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.7;
+      }
+      85% {
+        opacity: 0.5;
+      }
+      100% {
+        transform: translateY(110px) translateX(18px);
+        opacity: 0;
+      }
     }
     .snowflake {
       position: absolute;
-      top: -10px;
-      color: rgba(212, 175, 55, 0.35);
+      top: -12px;
+      color: rgba(255, 255, 255, 0.75);
+      pointer-events: none;
       user-select: none;
-      animation: fall linear infinite;
+      animation: snowfall linear infinite;
     }
-    @keyframes fall {
-      to {
-        transform: translateY(105vh) rotate(360deg);
-      }
-    }
-
-    /* 헤더 */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: linear-gradient(135deg, var(--christmas-green) 0%, #0f2f21 100%);
-      color: #fff;
-      padding: 18px 16px 14px;
-      box-shadow: 0 4px 12px rgba(20, 61, 43, 0.25);
-      border-bottom: 3px solid var(--christmas-gold);
-    }
-
-    .header-inner {
-      max-width: 680px;
-      margin: 0 auto;
-    }
-
-    .title-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    h1 {
-      font-size: 1.25rem;
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .subtitle {
-      font-size: 0.8rem;
-      color: #d1fae5;
-      margin-top: 3px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .refresh-btn {
-      background: rgba(255, 255, 255, 0.15);
-      border: 1px solid rgba(212, 175, 55, 0.7);
-      color: #fff;
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 6px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      transition: background 0.2s, transform 0.1s;
-    }
-    .refresh-btn:active {
-      transform: scale(0.95);
-      background: rgba(255, 255, 255, 0.28);
-    }
-
-    /* 필터 바 */
-    .filter-bar {
-      display: flex;
-      gap: 8px;
-      margin-top: 12px;
-      overflow-x: auto;
-      padding-bottom: 2px;
-      scrollbar-width: none;
-    }
-    .filter-bar::-webkit-scrollbar {
-      display: none;
-    }
-
-    .filter-chip {
-      flex: 0 0 auto;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      background: rgba(255, 255, 255, 0.1);
-      color: #f3f4f6;
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 6px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .filter-chip.active {
-      background: var(--christmas-gold);
-      color: var(--christmas-green);
-      border-color: var(--christmas-gold);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-    }
-
-    /* 메인 컨테이너 */
-    main {
-      position: relative;
-      z-index: 1;
-      max-width: 680px;
-      margin: 16px auto 0;
-      padding: 0 14px;
-    }
-
-    .status-box {
-      text-align: center;
-      padding: 36px 16px;
-      background: #fff;
-      border-radius: 16px;
-      border: 1px solid var(--border-soft);
-      color: var(--text-sub);
-      font-size: 0.92rem;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-    }
-    .status-box.error {
-      border-color: #fca5a5;
-      background: #fef2f2;
-      color: #991b1b;
-    }
-
-    /* 카드 리스트 */
-    .cue-list {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .cue-card {
-      background: var(--card-bg);
-      border-radius: 16px;
-      padding: 15px 16px;
-      box-shadow: 0 4px 14px rgba(20, 61, 43, 0.07);
-      border: 1px solid #ece7dc;
-      border-left: 6px solid var(--christmas-green);
-      transition: transform 0.15s ease, opacity 0.2s ease, border-color 0.2s ease;
-      cursor: pointer;
-      position: relative;
-    }
-
-    .cue-card:nth-child(3n+2) {
-      border-left-color: var(--christmas-red);
-    }
-    .cue-card:nth-child(3n+3) {
-      border-left-color: var(--christmas-gold);
-    }
-
-    .cue-card:active {
-      transform: scale(0.99);
-    }
-
-    .cue-card.done {
-      opacity: 0.55;
-      background: #f9fafb;
-      border-left-color: #9ca3af;
-    }
-    .cue-card.done .cue-title {
-      text-decoration: line-through;
-    }
-
-    .card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 8px;
-      flex-wrap: wrap;
-    }
-
-    .time-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: var(--christmas-green);
-      color: #fff;
-      font-size: 0.82rem;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 8px;
-      letter-spacing: 0.02em;
-    }
-
-    .done-indicator {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: #6b7280;
-    }
-    .cue-card.done .done-indicator {
-      color: var(--christmas-green);
-    }
-
-    .cue-title {
-      font-size: 1.08rem;
-      font-weight: 900;
-      color: var(--text-main);
-      margin-bottom: 6px;
-      word-break: keep-all;
-    }
-
-    .cue-detail {
-      font-size: 0.9rem;
-      color: var(--text-sub);
-      white-space: pre-line;
-      margin-bottom: 12px;
-      background: #fcfaf5;
-      padding: 8px 10px;
-      border-radius: 10px;
-      border: 1px dashed #e5dcc5;
-    }
-    .cue-detail:empty {
-      display: none;
-    }
-
-    .card-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .owner-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--christmas-green);
-      background: #ecfdf5;
-      border: 1px solid #a7f3d0;
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-
-    .tags-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      justify-content: flex-end;
-    }
-
-    .note-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      padding: 4px 9px;
-      border-radius: 999px;
-      border: 1px solid transparent;
-    }
-    .note-mic1 {
-      background: var(--mic1-bg);
-      color: var(--mic1-text);
-      border-color: var(--mic1-border);
-    }
-    .note-mic2 {
-      background: var(--mic2-bg);
-      color: var(--mic2-text);
-      border-color: var(--mic2-border);
-    }
-    .note-video {
-      background: var(--video-bg);
-      color: var(--video-text);
-      border-color: var(--video-border);
-    }
-    .note-etc {
-      background: var(--etc-bg);
-      color: var(--etc-text);
-      border-color: var(--etc-border);
-    }
-
-    .tip {
-      text-align: center;
-      font-size: 0.76rem;
-      color: #6b7280;
-      margin-top: 16px;
+    body {
+      background-color: #FFFBF5;
+      -webkit-tap-highlight-color: transparent;
     }
   </style>
 </head>
-<body>
-  <div class="snow-container" id="snow"></div>
+<body class="font-sans text-stone-800 min-h-screen flex flex-col">
 
-  <header>
-    <div class="header-inner">
-      <div class="title-row">
-        <h1>🎄 2026 사랑부 가족의날 행사</h1>
-        <button class="refresh-btn" id="refreshBtn" type="button">↻ 새로고침</button>
-      </div>
-      <div class="subtitle">
-        <span>🎁 예배 · 행사 큐시트</span>
-        <span id="lastUpdated">불러오는 중...</span>
-      </div>
-      <div class="filter-bar" id="filterBar">
-        <button class="filter-chip active" data-filter="ALL">전체</button>
-        <button class="filter-chip" data-filter="무선1">🔵 무선1</button>
-        <button class="filter-chip" data-filter="무선2">🟡 무선2</button>
-        <button class="filter-chip" data-filter="영상재생">🔴 영상재생</button>
+  <!-- 상단 크리스마스 헤더 -->
+  <header class="relative bg-gradient-to-br from-[#1E4D3B] via-[#245945] to-[#173B2D] text-white overflow-hidden shadow-md">
+    <!-- 장식용 은은한 눈송이 -->
+    <div id="snow-container" aria-hidden="true" class="absolute inset-0 overflow-hidden pointer-events-none"></div>
+
+    <!-- 하단 골드 포인트 라인 -->
+    <div class="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-[#C89B3C]/30 via-[#E7C36A] to-[#B0413E]/60"></div>
+
+    <div class="relative z-10 max-w-2xl mx-auto px-4 py-6">
+      <div class="flex items-center justify-center gap-3 text-center">
+        <!-- 크리스마스 트리/별 SVG 아이콘 -->
+        <div class="shrink-0 w-11 h-11 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center shadow-inner">
+          <svg class="w-6 h-6 text-[#F4D078]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 1.5l1.35 3.1L16.5 5l-2.3 2.15.65 3.15L12 8.7l-2.85 1.6.65-3.15L7.5 5l3.15-.4L12 1.5z"/>
+            <path d="M12 9.2l4.8 6.1h-2.1l3.3 4.2H6l3.3-4.2H7.2L12 9.2z" opacity="0.92"/>
+            <rect x="10.75" y="19.5" width="2.5" height="3" rx="0.5" fill="#C89B3C"/>
+          </svg>
+        </div>
+        <div class="text-left">
+          <div class="inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-wide uppercase text-[#F4D078] mb-0.5">
+            <span>★</span>
+            <span>예배 및 행사 큐시트</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight leading-snug text-white">
+            2026 사랑부 가족의날 행사
+          </h1>
+        </div>
       </div>
     </div>
   </header>
 
-  <main>
-    <div id="contentArea">
-      <div class="status-box">🎄 큐시트 데이터를 불러오고 있습니다...</div>
+  <!-- 메인 콘텐츠 영역 -->
+  <main class="flex-1 w-full max-w-2xl mx-auto px-4 py-6">
+    <!-- 로딩 스켈레톤 -->
+    <div id="loading-state" class="space-y-3.5">
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-stone-200/70 shadow-sm animate-pulse space-y-2.5">
+        <div class="h-5 w-20 bg-stone-200 rounded-full"></div>
+        <div class="h-5 w-3/5 bg-stone-200 rounded-md"></div>
+        <div class="h-4 w-full bg-stone-100 rounded-md"></div>
+      </div>
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-stone-200/70 shadow-sm animate-pulse space-y-2.5">
+        <div class="h-5 w-24 bg-stone-200 rounded-full"></div>
+        <div class="h-5 w-1/2 bg-stone-200 rounded-md"></div>
+        <div class="h-4 w-4/5 bg-stone-100 rounded-md"></div>
+      </div>
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-stone-200/70 shadow-sm animate-pulse space-y-2.5">
+        <div class="h-5 w-20 bg-stone-200 rounded-full"></div>
+        <div class="h-5 w-2/3 bg-stone-200 rounded-md"></div>
+        <div class="h-4 w-3/4 bg-stone-100 rounded-md"></div>
+      </div>
     </div>
-    <p class="tip">카드를 터치하면 완료 체크 표시를 켜고 끌 수 있습니다.</p>
+
+    <!-- 에러 상태 UI -->
+    <div id="error-state" class="hidden bg-white rounded-2xl p-6 border border-[#FCA5A5] shadow-sm text-center space-y-3">
+      <div class="w-12 h-12 mx-auto rounded-full bg-[#FEE2E2] text-[#B0413E] flex items-center justify-center">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+      </div>
+      <h2 class="text-base font-bold text-stone-800">큐시트 데이터를 불러오지 못했어요</h2>
+      <p id="error-message" class="text-xs text-stone-600 leading-relaxed">
+        구글 스프레드시트 공유 설정이 <strong>'링크가 있는 모든 사용자(뷰어)'</strong>로 되어 있는지, 그리고 시트 이름(<strong>가정의날행사큐시트</strong>)이 정확한지 확인해 주세요.
+      </p>
+    </div>
+
+    <!-- 데이터 없음 -->
+    <div id="empty-state" class="hidden bg-white rounded-2xl p-8 border border-stone-200/80 shadow-sm text-center space-y-2">
+      <div class="text-3xl">🎄</div>
+      <p class="text-sm font-semibold text-stone-700">표시할 큐시트 항목이 없어요</p>
+    </div>
+
+    <!-- 큐시트 카드 리스트 -->
+    <div id="cue-list" class="space-y-3.5 hidden"></div>
   </main>
 
+  <!-- 푸터 -->
+  <footer class="mt-auto border-t border-stone-200/70 bg-white/60">
+    <div class="max-w-2xl mx-auto px-4 py-4 text-center text-xs text-stone-500">
+      <span class="text-[#B0413E]">❄</span>
+      <span class="mx-1 font-medium text-stone-600">2026 사랑부 가족의날 행사</span>
+      <span class="text-[#1E4D3B]">❄</span>
+    </div>
+  </footer>
+
   <script>
+    // =========================================================================
+    // 구글 스프레드시트 설정 (API 키 / Apps Script 불필요)
+    // =========================================================================
     const SHEET_ID = '1BLMVBWfLLK-AKBWMC7wfDoJfj5BbYzpv0ShvifNC0qY';
     const SHEET_NAME = '가정의날행사큐시트';
-    const GVIZ_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(SHEET_NAME)}`;
 
-    let allItems = [];
-    let currentFilter = 'ALL';
-    const DONE_STORAGE_KEY = 'sarang_2026_done_items';
-    let doneSet = new Set(JSON.parse(localStorage.getItem(DONE_STORAGE_KEY) || '[]'));
+    // 초기화
+    window.addEventListener('DOMContentLoaded', () => {
+      createSnowflakes();
+      fetchCueSheet();
+    });
 
-    // 눈송이 효과 생성
-    function createSnow() {
-      const container = document.getElementById('snow');
-      const symbols = ['❄', '✦', '•'];
-      for (let i = 0; i < 18; i++) {
+    // 헤더에 은은한 눈송이 생성
+    function createSnowflakes() {
+      const container = document.getElementById('snow-container');
+      const count = 14;
+      for (let i = 0; i < count; i++) {
         const flake = document.createElement('span');
         flake.className = 'snowflake';
-        flake.textContent = symbols[i % symbols.length];
-        flake.style.left = Math.random() * 100 + 'vw';
-        flake.style.fontSize = (8 + Math.random() * 10) + 'px';
-        flake.style.animationDuration = (7 + Math.random() * 10) + 's';
-        flake.style.animationDelay = (-Math.random() * 12) + 's';
+        flake.textContent = i % 3 === 0 ? '❄' : '•';
+        flake.style.left = `${Math.random() * 100}%`;
+        flake.style.fontSize = i % 3 === 0 ? `${8 + Math.random() * 6}px` : `${10 + Math.random() * 8}px`;
+        flake.style.animationDuration = `${6 + Math.random() * 6}s`;
+        flake.style.animationDelay = `${Math.random() * 5}s`;
         container.appendChild(flake);
       }
     }
 
-    // 셀 값 안전 추출
-    function getCellValue(cell) {
-      if (!cell) return '';
-      if (cell.f !== undefined && cell.f !== null) return String(cell.f).trim();
-      if (cell.v !== undefined && cell.v !== null) return String(cell.v).trim();
-      return '';
+    // =========================================================================
+    // gviz/tq JSON 데이터 불러오기
+    // =========================================================================
+    async function fetchCueSheet() {
+      const loadingState = document.getElementById('loading-state');
+      const errorState = document.getElementById('error-state');
+      const cueList = document.getElementById('cue-list');
+
+      loadingState.classList.remove('hidden');
+      errorState.classList.add('hidden');
+      cueList.classList.add('hidden');
+
+      const cacheBuster = `&_=${Date.now()}`;
+      const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(SHEET_NAME)}${cacheBuster}`;
+
+      try {
+        const response = await fetch(url);
+        if (!response.ok) {
+          throw new Error(`HTTP 오류 (${response.status})`);
+        }
+        const text = await response.text();
+
+        // JSONP 형태 응답에서 첫 '{'부터 마지막 '}'까지 안전하게 추출
+        const startIdx = text.indexOf('{');
+        const endIdx = text.lastIndexOf('}');
+        if (startIdx === -1 || endIdx === -1) {
+          throw new Error('올바른 시트 데이터 형식이 아닙니다.');
+        }
+
+        const json = JSON.parse(text.slice(startIdx, endIdx + 1));
+        if (json.status === 'error') {
+          const msg = json.errors?.[0]?.detailed_message || json.errors?.[0]?.message || '시트 접근 오류';
+          throw new Error(msg);
+        }
+
+        const rows = json.table?.rows || [];
+        const allCues = parseSheetRows(rows);
+
+        loadingState.classList.add('hidden');
+        renderCueList(allCues);
+      } catch (err) {
+        console.error('CueSheet Fetch Error:', err);
+        loadingState.classList.add('hidden');
+        errorState.classList.remove('hidden');
+        document.getElementById('error-message').innerHTML =
+          `오류 내용: <span class="font-medium text-[#B0413E]">${escapeHtml(err.message)}</span><br/>구글 시트 공유 설정(<strong>링크가 있는 모든 사용자 · 뷰어</strong>)과 시트 이름(<strong>${SHEET_NAME}</strong>)을 확인해 주세요.`;
+      }
     }
 
-    // 비고 배지 HTML 생성 (무선1 / 무선2 / 영상재생 색상 구분)
-    function renderNoteBadges(noteText) {
-      if (!noteText) return '';
-      // 쉼표, 슬래시, 줄바꿈 기준으로 분리
-      const tokens = noteText.split(/[,/\n]+/).map(t => t.trim()).filter(Boolean);
-      return tokens.map(token => {
-        if (token.includes('무선1')) {
-          return `<span class="note-badge note-mic1">🎤 ${escapeHtml(token)}</span>`;
-        }
-        if (token.includes('무선2')) {
-          return `<span class="note-badge note-mic2">🎙️ ${escapeHtml(token)}</span>`;
-        }
-        if (token.includes('영상재생')) {
-          return `<span class="note-badge note-video">🎬 ${escapeHtml(token)}</span>`;
-        }
-        return `<span class="note-badge note-etc">📌 ${escapeHtml(token)}</span>`;
-      }).join('');
-    }
+    // 시트 행 파싱 (A:시간, B:제목, C:세부내용, D:담당, E:비고)
+    function parseSheetRows(rows) {
+      const parsed = [];
+      rows.forEach((row, idx) => {
+        const c = row.c || [];
+        const getVal = (index) => {
+          const cell = c[index];
+          if (!cell) return '';
+          const val = cell.f !== undefined && cell.f !== null
+            ? String(cell.f)
+            : (cell.v !== undefined && cell.v !== null ? String(cell.v) : '');
+          return val.trim();
+        };
 
-    function escapeHtml(str) {
-      return str
-        .replace(/&/g, '&')
-        .replace(/</g, '<')
-        .replace(/>/g, '>')
-        .replace(/"/g, '"')
-        .replace(/'/g, ''');
-    }
+        const time = getVal(0);
+        const title = getVal(1);
+        const details = getVal(2);
+        const owner = getVal(3);
+        const notes = getVal(4);
 
-    // 카드 렌더링
-    function renderCards() {
-      const container = document.getElementById('contentArea');
-      const filtered = allItems.filter(item => {
-        if (currentFilter === 'ALL') return true;
-        return item.note.includes(currentFilter);
+        // 완전히 비어있는 행 건너뛰기
+        if (!time && !title && !details && !owner && !notes) return;
+
+        // 첫 번째 행이 헤더("시간", "제목" 등)인 경우 건너뛰기
+        if (idx === 0 && (time === '시간' || title === '제목' || title === '순서')) return;
+
+        const tags = parseNoteTags(notes);
+
+        parsed.push({
+          order: parsed.length + 1,
+          time,
+          title,
+          details,
+          owner,
+          tags,
+        });
       });
+      return parsed;
+    }
 
-      if (filtered.length === 0) {
-        container.innerHTML = `<div class="status-box">해당 조건(${escapeHtml(currentFilter)})에 맞는 큐시트 항목이 없습니다.</div>`;
+    // 비고(E열) 문자열을 개별 태그 배열로 분리
+    function parseNoteTags(notes) {
+      if (!notes) return [];
+      const rawTokens = notes
+        .split(/[\n,\/·]+/)
+        .map((s) => s.trim())
+        .filter(Boolean);
+
+      const finalTags = [];
+      rawTokens.forEach((token) => {
+        const knownKeywords = ['무선1', '무선2', '영상재생'];
+        const matchedCount = knownKeywords.filter((k) => token.includes(k)).length;
+        if (matchedCount >= 2 || (token.includes(' ') && knownKeywords.some((k) => token.split(/\s+/).includes(k)))) {
+          token.split(/\s+/).filter(Boolean).forEach((t) => finalTags.push(t));
+        } else {
+          finalTags.push(token);
+        }
+      });
+      return finalTags;
+    }
+
+    // =========================================================================
+    // 큐시트 카드 렌더링
+    // =========================================================================
+    function renderCueList(cues) {
+      const cueList = document.getElementById('cue-list');
+      const emptyState = document.getElementById('empty-state');
+
+      if (cues.length === 0) {
+        cueList.classList.add('hidden');
+        emptyState.classList.remove('hidden');
         return;
       }
 
-      const listEl = document.createElement('div');
-      listEl.className = 'cue-list';
+      emptyState.classList.add('hidden');
+      cueList.classList.remove('hidden');
 
-      filtered.forEach(item => {
-        const isDone = doneSet.has(item.id);
-        const card = document.createElement('article');
-        card.className = `cue-card${isDone ? ' done' : ''}`;
-        card.innerHTML = `
-          <div class="card-top">
-            <span class="time-badge">⏰ ${escapeHtml(item.time || '-')}</span>
-            <span class="done-indicator">${isDone ? '✅ 완료됨' : '진행 전'}</span>
-          </div>
-          <h2 class="cue-title">${escapeHtml(item.title || '(제목 없음)')}</h2>
-          ${item.detail ? `<div class="cue-detail">${escapeHtml(item.detail)}</div>` : ''}
-          <div class="card-bottom">
-            ${item.owner ? `<span class="owner-badge">👤 ${escapeHtml(item.owner)}</span>` : '<span></span>'}
-            <div class="tags-wrap">${renderNoteBadges(item.note)}</div>
-          </div>
-        `;
+      cueList.innerHTML = cues
+        .map((item) => {
+          // 담당자 뱃지
+          const ownerHtml = item.owner
+            ? `<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-stone-100 text-stone-700 text-xs font-medium border border-stone-200/70">
+                 <svg class="w-3.5 h-3.5 text-[#3D7A5F]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                   <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+                   <circle cx="12" cy="7" r="4"/>
+                 </svg>
+                 <span>${escapeHtml(item.owner)}</span>
+               </div>`
+            : '';
 
-        card.addEventListener('click', () => {
-          if (doneSet.has(item.id)) {
-            doneSet.delete(item.id);
-          } else {
-            doneSet.add(item.id);
-          }
-          localStorage.setItem(DONE_STORAGE_KEY, JSON.stringify([...doneSet]));
-          renderCards();
-        });
+          // 비고 태그 배지들
+          const tagsHtml = item.tags.map((tag) => renderNoteBadge(tag)).join('');
 
-        listEl.appendChild(card);
-      });
+          return `
+            <article class="bg-white rounded-2xl p-4 sm:p-5 border border-stone-200/90 shadow-sm">
+              <!-- 상단: 시간 + 순번 -->
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                ${item.time
+                  ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold tracking-tight bg-[#1E4D3B] text-white">
+                       <svg class="w-3 h-3 opacity-85" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                         <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                       </svg>
+                       ${escapeHtml(item.time)}
+                     </span>`
+                  : `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-stone-200 text-stone-600">#${item.order}</span>`
+                }
+                <span class="text-[11px] font-semibold text-stone-400">#${String(item.order).padStart(2, '0')}</span>
+              </div>
 
-      container.innerHTML = '';
-      container.appendChild(listEl);
+              <!-- 제목 -->
+              <h2 class="text-base sm:text-lg font-bold text-stone-900 leading-snug">
+                ${escapeHtml(item.title || '(제목 없음)')}
+              </h2>
+
+              <!-- 세부내용 (줄바꿈 유지) -->
+              ${item.details
+                ? `<p class="mt-2 text-sm text-stone-600 leading-relaxed whitespace-pre-line bg-[#FFFBF5] rounded-xl px-3 py-2.5 border border-stone-100">${escapeHtml(item.details)}</p>`
+                : ''
+              }
+
+              <!-- 하단: 담당 + 비고(무선1/무선2/영상재생) 아이콘 뱃지 -->
+              ${ownerHtml || tagsHtml
+                ? `<div class="mt-3 pt-3 border-t border-stone-100 flex flex-wrap items-center gap-2">
+                     ${ownerHtml}
+                     ${tagsHtml}
+                   </div>`
+                : ''
+              }
+            </article>
+          `;
+        })
+        .join('');
     }
 
-    // 구글 스프레드시트 gviz/tq JSON 파싱 및 불러오기
-    async function loadSheetData() {
-      const container = document.getElementById('contentArea');
-      const updatedEl = document.getElementById('lastUpdated');
-      updatedEl.textContent = '동기화 중...';
-
-      try {
-        const res = await fetch(GVIZ_URL, { cache: 'no-store' });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const text = await res.text();
-
-        // /*O_o*/ google.visualization.Query.setResponse(...); 제거
-        const match = text.match(/google\.visualization\.Query\.setResponse\(([\s\S]*)\);?\s*$/);
-        if (!match) throw new Error('응답 형식을 파싱할 수 없습니다.');
-
-        const json = JSON.parse(match[1]);
-        const rows = (json.table && json.table.rows) ? json.table.rows : [];
-
-        allItems = rows
-          .map((row, idx) => {
-            const c = row.c || [];
-            return {
-              id: `row_${idx}`,
-              time: getCellValue(c[0]),
-              title: getCellValue(c[1]),
-              detail: getCellValue(c[2]),
-              owner: getCellValue(c[3]),
-              note: getCellValue(c[4])
-            };
-          })
-          // 빈 행 및 헤더 행 제외
-          .filter((item, idx) => {
-            const isEmpty = !item.time && !item.title && !item.detail && !item.owner && !item.note;
-            if (isEmpty) return false;
-            if (idx === 0 && (item.time === '시간' || item.title === '제목')) return false;
-            return true;
-          });
-
-        const now = new Date();
-        updatedEl.textContent = `업데이트 ${now.toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' })}`;
-        renderCards();
-      } catch (err) {
-        updatedEl.textContent = '불러오기 실패';
-        container.innerHTML = `
-          <div class="status-box error">
-            <strong>데이터를 불러오지 못했습니다.</strong><br/><br/>
-            시트 공유 설정이 <b>'링크가 있는 모든 사용자(뷰어)'</b>인지,<br/>
-            시트 이름이 <b>"${escapeHtml(SHEET_NAME)}"</b>와 정확히 일치하는지 확인해 주세요.<br/>
-            <small style="display:block;margin-top:8px;opacity:0.8;">(${escapeHtml(err.message)})</small>
-          </div>
-        `;
+    // 비고(E열) 색상 구분 아이콘 뱃지
+    function renderNoteBadge(tag) {
+      if (tag === '무선1' || tag.includes('무선1')) {
+        return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-[#FEE2E2] text-[#B91C1C] border border-[#FCA5A5]">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+            <line x1="12" x2="12" y1="19" y2="22"/>
+          </svg>
+          ${escapeHtml(tag)}
+        </span>`;
       }
+      if (tag === '무선2' || tag.includes('무선2')) {
+        return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-[#DBEAFE] text-[#1D4ED8] border border-[#93C5FD]">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+            <line x1="12" x2="12" y1="19" y2="22"/>
+          </svg>
+          ${escapeHtml(tag)}
+        </span>`;
+      }
+      if (tag === '영상재생' || tag.includes('영상재생')) {
+        return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-[#D1FAE5] text-[#047857] border border-[#6EE7B7]">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="18" height="14" x="3" y="5" rx="2"/>
+            <polygon points="10 9 15 12 10 15 10 9" fill="currentColor" stroke="none"/>
+          </svg>
+          ${escapeHtml(tag)}
+        </span>`;
+      }
+      // 기타 비고 텍스트: 은은한 골드/앰버 필 뱃지
+      return `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#FBF3E0] text-[#9A6F18] border border-[#E5C982]">
+        <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
+        </svg>
+        ${escapeHtml(tag)}
+      </span>`;
     }
 
-    // 필터 버튼 이벤트
-    document.getElementById('filterBar').addEventListener('click', (e) => {
-      const btn = e.target.closest('.filter-chip');
-      if (!btn) return;
-      document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
-      btn.classList.add('active');
-      currentFilter = btn.dataset.filter;
-      renderCards();
-    });
-
-    // 새로고침 버튼 이벤트
-    document.getElementById('refreshBtn').addEventListener('click', loadSheetData);
-
-    // 초기화
-    createSnow();
-    loadSheetData();
+    // XSS 방지 이스케이프
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
   </script>
 </body>
 </html>
